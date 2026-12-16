@@ -12,24 +12,11 @@ workflows:
           PROJECT=$(find . -maxdepth 3 -name "*.xcodeproj" | head -n 1)
           echo "Proyecto detectado: $PROJECT"
 
-          # Si existe Package.resolved, intenta fijar 0.4.0 en meta-wearables-dat-ios
+          # Ajusta versión 0.4.0 en Package.resolved si existe
           RESOLVED=$(find . -maxdepth 5 -name "Package.resolved" | head -n 1)
           if [ -n "$RESOLVED" ]; then
             echo "Ajustando Package.resolved en: $RESOLVED"
-            python3 -c '
-import json, sys
-p = sys.argv[1]
-with open(p, "r", encoding="utf-8") as f:
-    data = json.load(f)
-for pin in data.get("pins", []):
-    if "meta-wearables-dat-ios" in pin.get("identity", "") or "meta-wearables-dat-ios" in pin.get("location", ""):
-        state = pin.get("state", {})
-        if "version" in state:
-            state["version"] = "0.4.0"
-        pin["state"] = state
-with open(p, "w", encoding="utf-8") as f:
-    json.dump(data, f, indent=2)
-' "$RESOLVED"
+            sed -i '' 's/"version" : "0.9.0"/"version" : "0.4.0"/g' "$RESOLVED" || true
           fi
 
           xcodebuild -resolvePackageDependencies -project "$PROJECT" -scheme ClaudeVision || true
