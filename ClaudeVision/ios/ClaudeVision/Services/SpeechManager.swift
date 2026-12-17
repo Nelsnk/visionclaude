@@ -129,7 +129,7 @@ class SpeechManager: NSObject, ObservableObject {
     @Published var isSpeaking: Bool = false
 
     // STT
-    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    private let speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "es-MX"))
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private let audioEngine = AVAudioEngine()
@@ -348,7 +348,7 @@ class SpeechManager: NSObject, ObservableObject {
 
     private func speakWithApple(_ text: String) {
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = AVSpeechSynthesisVoice(language: "es-MX")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate
 
         if let premiumVoice = AVSpeechSynthesisVoice.speechVoices().first(where: {
